@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Vendors · Tally{% endblock %}
+{% block content %}
+<h1>Vendors</h1>
+<ul class="people">
+{% for vendor in vendors %}
+  <li>
+    {% if vendor.logo_url %}<img src="{{ vendor.logo_url }}" alt="" width="20" height="20">{% endif %}
+    <a href="{{ url_for('vendors.detail', vendor_id=vendor.id) }}">{{ vendor.name }}</a>
+    <span class="muted">{{ vendor.domain }}</span>
+  </li>
+{% else %}
+  <li class="muted">No vendors yet.</li>
+{% endfor %}
+</ul>
+{% if current_user.is_manager %}
+<h2>Add a vendor</h2>
+<form method="post" action="{{ url_for('vendors.create') }}">
+  <input name="name" placeholder="Name" required>
+  <input name="domain" placeholder="example.com">
+  <textarea name="notes" placeholder="Notes (HTML allowed)"></textarea>
+  <button type="submit">Add</button>
+</form>
+{% endif %}
+{% endblock %}
