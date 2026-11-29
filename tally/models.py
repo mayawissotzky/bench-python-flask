@@ -80,3 +80,15 @@ class Expense(db.Model):
 @login_manager.user_loader
 def load_user(user_id):
     return db.session.get(User, int(user_id))
+
+
+class Vendor(db.Model):
+    __tablename__ = "vendors"
+
+    id = db.Column(db.Integer, primary_key=True)
+    team_id = db.Column(db.Integer, db.ForeignKey("teams.id"), nullable=False)
+    name = db.Column(db.String(120), nullable=False)
+    domain = db.Column(db.String(255), nullable=False, default="")
+    notes = db.Column(db.Text, nullable=False, default="")
+    logo_url = db.Column(db.String(500), nullable=False, default="")
+    created_at = db.Column(db.DateTime(timezone=True), nullable=False, default=_now)
