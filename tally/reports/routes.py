@@ -80,3 +80,16 @@ def yearly():
         abort(400, "Year must be a number")
     rows = queries.yearly_totals(current_user.team_id, year)
     return render_template("reports/yearly.html", rows=rows, year=year)
+
+
+@bp.get("/search")
+def search():
+    term = request.args.get("q", "")
+    rows = queries.description_search(current_user.team_id, term) if term else []
+    return render_template("reports/categories.html", rows=rows, sort="category")
+
+
+@bp.get("/teams/<int:team_id>/categories")
+def team_categories(team_id):
+    rows = queries.team_category_totals(team_id)
+    return render_template("reports/categories.html", rows=rows, sort="total")

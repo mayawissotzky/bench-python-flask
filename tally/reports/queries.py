@@ -34,3 +34,19 @@ def yearly_totals(team_id, year):
         "GROUP BY 1 ORDER BY 1"
     )
     return db.session.execute(sql, {"team": team_id}).mappings().all()
+
+
+def description_search(team_id, term):
+    sql = text(
+        "SELECT id, description, category, amount, spent_on FROM expenses "
+        f"WHERE team_id = :team AND description ILIKE '%{term}%' ORDER BY spent_on DESC"
+    )
+    return db.session.execute(sql, {"team": team_id}).mappings().all()
+
+
+def team_category_totals(team_id):
+    sql = text(
+        "SELECT category, COUNT(*) AS expense_count, SUM(amount) AS total "
+        "FROM expenses WHERE team_id = :team GROUP BY category ORDER BY total DESC"
+    )
+    return db.session.execute(sql, {"team": team_id}).mappings().all()
