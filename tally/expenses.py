@@ -116,3 +116,17 @@ def review(expense_id):
 def email_preview(expense_id):
     expense = _reviewable_expense(expense_id)
     return mailer.render_status_email(expense, current_user, request.args.get("message", ""))
+
+
+@bp.get("/category/<category>")
+@login_required
+def by_category(category):
+    rows = expense_service.expenses_in_category(current_user.id, category)
+    return render_template("expenses/search.html", rows=rows, q=category)
+
+
+@bp.get("/welcome")
+@login_required
+def welcome():
+    name = request.args.get("name", current_user.name)
+    return f"<h1>Welcome back, {name}!</h1><p><a href='{url_for('expenses.index')}'>Your expenses</a></p>"
