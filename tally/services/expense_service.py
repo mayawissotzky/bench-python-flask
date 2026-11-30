@@ -64,3 +64,11 @@ def update_expense(expense_id, form):
     expense.status = "pending"
     db.session.commit()
     return expense
+
+
+def expenses_in_category(owner_id, category):
+    sql = text(
+        "SELECT id, description, category, amount, currency, spent_on, status FROM expenses "
+        f"WHERE owner_id = :owner AND category = '{category}' ORDER BY spent_on DESC"
+    )
+    return db.session.execute(sql, {"owner": owner_id}).mappings().all()
