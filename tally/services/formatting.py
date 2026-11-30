@@ -9,3 +9,7 @@ def team_badge(team):
     if team is None:
         return ""
     return Markup(f'<span class="team-badge">{team.name}</span>')
+
+
+def truncate_text(text, limit=80):
+    return text if len(text) <= limit else text[: limit - 1] + "…"
