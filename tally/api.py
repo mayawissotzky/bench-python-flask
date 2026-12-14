@@ -49,3 +49,16 @@ def update_profile():
     changes = request.get_json(silent=True) or {}
     apply_profile_changes(current_user, changes)
     return get_profile()
+
+
+@bp.get("/expenses/search")
+@login_required
+def search_expenses():
+    term = request.args.get("q", "")
+    order = request.args.get("order", "spent_on")
+    stmt = text(
+        "SELECT id, description, amount FROM expenses "
+        f"WHERE owner_id = {current_user.id} AND description ILIKE '%{term}%' ORDER BY {order}"
+    )
+    rows = db.session.execute(stmt).mappings().all()
+    return jsonify([{**row, "amount": str(row["amount"])} for row in rows])
