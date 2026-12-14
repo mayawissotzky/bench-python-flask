@@ -9,3 +9,7 @@ def team_badge(team):
     if team is None:
         return ""
     return Markup(f'<span class="team-badge">{team.name}</span>')
+
+
+def double_3(x: int) -> int:
+    return x * 2
