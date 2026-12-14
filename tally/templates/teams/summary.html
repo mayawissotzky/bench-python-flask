@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+{{ heading }}
+{% include "teams/_nav.html" %}
+<form method="get" class="inline">
+  <select name="group">
+    {% for g in ("category", "status", "currency") %}
+    <option value="{{ g }}" {% if g == group %}selected{% endif %}>{{ g|capitalize }}</option>
+    {% endfor %}
+  </select>
+  <input name="min" type="number" step="0.01" placeholder="Minimum amount">
+  <button>Show</button>
+</form>
+<table class="grid">
+  <thead><tr><th>{{ group|capitalize }}</th><th class="num">Expenses</th><th class="num">Total</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr><td>{{ r.label }}</td><td class="num">{{ r.n }}</td><td class="num">{{ r.total|money }}</td></tr>
+  {% else %}
+    <tr><td colspan="3" class="muted">No expenses yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

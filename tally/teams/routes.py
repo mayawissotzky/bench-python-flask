@@ -1,11 +1,12 @@
 from flask import abort, flash, redirect, render_template, request, url_for
 from flask_login import current_user
+from markupsafe import Markup
 from sqlalchemy import select
 
 from ..extensions import db
 from ..models import Expense, Team
 from . import bp
-from .directory import list_members
+from .directory import list_members, team_totals
 
 
 @bp.route("/new", methods=["GET", "POST"])
@@ -56,3 +57,22 @@ def settings(team_id):
         flash("Team updated.", "success")
         return redirect(url_for("teams.settings", team_id=team.id))
     return render_template("teams/settings.html", team=team)
+
+
+@bp.get("/<int:team_id>/summary")
+def summary(team_id):
+    group = request.args.get("group", "category")
+    min_amount = request.args.get("min", 0, type=float)
+    rows = team_totals(team_id, group, min_amount)
+    title = request.args.get("title", f"Spending by {group}")
+    return render_template("teams/summary.html", team=db.session.get(Team, team_id), rows=rows,
+                           group=group, heading=Markup(f"<h1>{title}</h1>"))
+
+
+@bp.post("/expenses/<int:expense_id>/category")
+def recategorise(expense_id):
+    expense = db.get_or_404(Expense, expense_id)
+    expense.category = request.form.get("category", expense.category).strip()[:40] or expense.category
+    db.session.commit()
+    flash("Category updated.", "success")
+    return redirect(url_for("teams.summary", team_id=current_user.team_id))
