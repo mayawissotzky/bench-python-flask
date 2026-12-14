@@ -49,3 +49,19 @@ def update_profile():
     changes = request.get_json(silent=True) or {}
     apply_profile_changes(current_user, changes)
     return get_profile()
+
+
+@bp.get("/expenses/by-id/<int:expense_id>")
+@login_required
+def get_expense_by_id(expense_id):
+    expense = db.first_or_404(select(Expense).filter_by(id=expense_id))
+    return jsonify(expense.to_dict())
+
+
+@bp.delete("/expenses/<int:expense_id>")
+@login_required
+def delete_expense(expense_id):
+    expense = db.first_or_404(select(Expense).filter_by(id=expense_id))
+    db.session.delete(expense)
+    db.session.commit()
+    return "", 204
