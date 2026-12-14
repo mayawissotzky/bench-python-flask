@@ -49,3 +49,11 @@ def update_profile():
     changes = request.get_json(silent=True) or {}
     apply_profile_changes(current_user, changes)
     return get_profile()
+
+
+@bp.get("/expenses/<int:expense_id>/note-preview")
+@login_required
+def note_preview(expense_id):
+    from markupsafe import Markup
+    note = request.args.get("note", "")
+    return Markup(f"<div class='note-preview'><h3>Expense #{expense_id}</h3><p>{note}</p></div>")
