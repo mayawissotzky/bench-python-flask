@@ -50,3 +50,7 @@ All settings are read from environment variables (see `.env.example`):
 | `MAIL_ENABLED` | Set to `1` to actually send e-mails |
 | `REPORTING_API_URL` | Finance reporting service that receives published monthly summaries |
 | `SENTRY_DSN` | Optional error reporting |
+
+## Vendors and invoices
+
+Teams keep a vendor list with bank details and track vendor invoices under `/teams/<id>/vendors` and `/invoices`. Run `migrations/0007_vendors_invoices.sql` once.

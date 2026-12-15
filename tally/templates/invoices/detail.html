@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Invoice {{ invoice.number }}</h1>
+<p>{{ invoice.vendor.name }} · {{ invoice.amount|money }} {{ invoice.currency }} · {{ invoice.status }}</p>
+<p class="memo">{{ invoice.memo }}</p>
+<a href="{{ url_for('invoices.printable', invoice_id=invoice.id) }}">Print</a>
+{% if invoice.status == "open" and current_user.is_manager %}
+<form method="post" action="{{ url_for('invoices.pay', invoice_id=invoice.id) }}"><button>Mark paid</button></form>
+{% endif %}
+{% endblock %}

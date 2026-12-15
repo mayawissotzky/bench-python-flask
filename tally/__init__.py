@@ -10,11 +10,14 @@ def create_app(config_object="tally.config.Config"):
     db.init_app(app)
     login_manager.init_app(app)
 
-    from . import api, auth, expenses, exports, profile
+    from . import api, api_vendors, auth, expenses, exports, profile
     from .cli import register_commands
     from .reports.routes import bp as reports_bp
     from .services.formatting import format_amount, team_badge
+    from .invoices import bp as invoices_bp
     from .teams import bp as teams_bp
+    from .vendors import bp as vendors_bp
+    from .vendors import models as _vendor_models  # noqa: F401
 
     app.register_blueprint(auth.bp)
     app.register_blueprint(expenses.bp)
@@ -23,6 +26,9 @@ def create_app(config_object="tally.config.Config"):
     app.register_blueprint(profile.bp)
     app.register_blueprint(api.bp)
     app.register_blueprint(exports.bp)
+    app.register_blueprint(vendors_bp)
+    app.register_blueprint(invoices_bp)
+    app.register_blueprint(api_vendors.bp)
 
     app.jinja_env.globals["team_badge"] = team_badge
     app.jinja_env.filters["money"] = format_amount
