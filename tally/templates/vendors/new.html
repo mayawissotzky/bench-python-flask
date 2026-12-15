@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>New vendor</h1>
+{% include "vendors/_nav.html" %}
+<form method="post">
+  <label>Name <input name="name" value="{{ none.name if false else '' }}" required></label>
+  <label>Country <input name="country" maxlength="2" value="{{ none.country if false else 'US' }}"></label>
+  <label>Contact email <input name="contact_email" type="email" value="{{ none.contact_email if false else '' }}"></label>
+  <label>About <textarea name="description">{{ none.description if false else '' }}</textarea></label>
+  <label>IBAN <input name="iban" value="{{ none.iban if false else '' }}"></label>
+  <button type="submit">Create</button>
+</form>
+{% endblock %}

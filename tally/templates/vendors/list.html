@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Vendors</h1>
+{% include "vendors/_nav.html" %}
+<form class="filters" method="get" action="{{ url_for('vendors.search', team_id=team_id) }}">
+  <input name="q" value="{{ q or '' }}" placeholder="Search vendors">
+  <button type="submit">Search</button>
+</form>
+<table class="vendors">
+  <tr>
+    <th><a href="?sort=name">Name</a></th>
+    <th><a href="?sort=country">Country</a></th>
+    <th><a href="?sort=invoice_total&dir=desc">Invoiced</a></th>
+  </tr>
+  {% for v in vendors %}
+  <tr>
+    <td><a href="{{ url_for('vendors.detail', team_id=team_id, vendor_id=v.id) }}">{{ v.name }}</a></td>
+    <td>{{ v.country }}</td>
+    <td>{{ v.invoice_total|money if v.invoice_total is defined else '' }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

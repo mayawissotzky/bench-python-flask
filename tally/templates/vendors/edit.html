@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Edit {{ vendor.name }}</h1>
+{% include "vendors/_nav.html" %}
+<form method="post">
+  <label>Name <input name="name" value="{{ vendor.name if vendor else '' }}" required></label>
+  <label>Country <input name="country" maxlength="2" value="{{ vendor.country if vendor else 'US' }}"></label>
+  <label>Contact email <input name="contact_email" type="email" value="{{ vendor.contact_email if vendor else '' }}"></label>
+  <label>About <textarea name="description">{{ vendor.description if vendor else '' }}</textarea></label>
+  <label>IBAN <input name="iban" value="{{ vendor.iban if vendor else '' }}"></label>
+  <button type="submit">Save</button>
+</form>
+{% endblock %}

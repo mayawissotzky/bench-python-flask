@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Invoices</h1>
+<form class="filters" method="get" action="{{ url_for('invoices.lookup') }}">
+  <input name="ref" placeholder="Invoice number">
+  <button type="submit">Find</button>
+</form>
+<table>
+  <tr><th>Number</th><th>Vendor</th><th>Amount</th><th>Status</th></tr>
+  {% for i in invoices %}
+  <tr>
+    <td><a href="{{ url_for('invoices.detail', invoice_id=i.id) }}">{{ i.number }}</a></td>
+    <td>{{ i.vendor.name }}</td><td>{{ i.amount|money }}</td><td>{{ i.status }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}
