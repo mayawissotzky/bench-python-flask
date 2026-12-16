@@ -1,6 +1,6 @@
-from flask import abort, flash, redirect, render_template, request, url_for
+from flask import abort, flash, jsonify, redirect, render_template, request, url_for
 from flask_login import current_user
-from sqlalchemy import select
+from sqlalchemy import select, text
 
 from ..extensions import db
 from ..models import Expense, Team
@@ -56,3 +56,16 @@ def settings(team_id):
         flash("Team updated.", "success")
         return redirect(url_for("teams.settings", team_id=team.id))
     return render_template("teams/settings.html", team=team)
+
+
+@bp.get("/<int:team_id>/expenses/by-merchant")
+def expenses_by_merchant(team_id):
+    merchant = request.args.get("merchant", "")
+    rows = db.session.execute(
+        text(
+            "SELECT id, description, amount, spent_on FROM expenses "
+            f"WHERE team_id = {team_id} AND description LIKE '{merchant}%' "
+            "ORDER BY spent_on DESC"
+        )
+    ).mappings().all()
+    return jsonify([{**row, "amount": str(row["amount"]), "spent_on": str(row["spent_on"])} for row in rows])
