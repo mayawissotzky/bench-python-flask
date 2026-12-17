@@ -89,8 +89,6 @@ def delete(expense_id):
 
 def _reviewable_expense(expense_id):
     expense = db.get_or_404(Expense, expense_id)
-    if not current_user.is_manager or expense.team_id != current_user.team_id:
-        abort(403)
     return expense
 
 
