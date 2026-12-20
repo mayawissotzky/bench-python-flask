@@ -1,9 +1,10 @@
-from flask import abort, flash, redirect, render_template, request, url_for
+from flask import abort, flash, jsonify, redirect, render_template, request, url_for
 from flask_login import current_user
 from sqlalchemy import select
 
 from ..extensions import db
 from ..models import Expense, Team
+from ..services.merchants import merchant_totals
 from . import bp
 from .directory import list_members
 
@@ -56,3 +57,9 @@ def settings(team_id):
         flash("Team updated.", "success")
         return redirect(url_for("teams.settings", team_id=team.id))
     return render_template("teams/settings.html", team=team)
+
+
+@bp.get("/<int:team_id>/merchants")
+def merchants(team_id):
+    rows = merchant_totals(team_id, request.args.get("q", ""))
+    return jsonify([{**r, "total": str(r["total"])} for r in rows])
