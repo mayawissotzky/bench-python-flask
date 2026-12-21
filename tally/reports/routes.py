@@ -6,6 +6,7 @@ from flask import Blueprint, Response, abort, flash, redirect, render_template, 
 from flask_login import current_user, login_required
 
 from ..services import reporting_client
+from ..services.expense_search import search_expenses
 from . import queries
 
 bp = Blueprint("reports", __name__, url_prefix="/reports")
@@ -80,3 +81,11 @@ def yearly():
         abort(400, "Year must be a number")
     rows = queries.yearly_totals(current_user.team_id, year)
     return render_template("reports/yearly.html", rows=rows, year=year)
+
+
+@bp.get("/search")
+def search():
+    rows = search_expenses(current_user.team_id, request.args.get("q", ""),
+                           request.args.get("order", "spent_on"))
+    return {"results": [{**r, "amount": str(r["amount"]), "spent_on": str(r["spent_on"])}
+                        for r in rows]}
