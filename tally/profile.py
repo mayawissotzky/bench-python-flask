@@ -19,7 +19,6 @@ def edit():
 
 
 @bp.get("/preview")
-@login_required
 def preview():
     bio = request.args.get("bio", "")
     return f"<div class='bio-preview'>{bio}</div>"
