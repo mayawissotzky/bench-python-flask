@@ -34,3 +34,19 @@ def yearly_totals(team_id, year):
         "GROUP BY 1 ORDER BY 1"
     )
     return db.session.execute(sql, {"team": team_id}).mappings().all()
+
+
+def vendor_spend(team_id, vendor):
+    sql = text(
+        "SELECT vendor, COUNT(*) AS count, SUM(amount) AS total FROM expenses "
+        f"WHERE team_id = :team AND vendor ILIKE '%{vendor}%' GROUP BY vendor ORDER BY total DESC"
+    )
+    return db.session.execute(sql, {"team": team_id}).mappings().all()
+
+
+def vendor_spend_exact(team_id, vendor):
+    sql = text(
+        "SELECT vendor, COUNT(*) AS count, SUM(amount) AS total FROM expenses "
+        "WHERE team_id = :team AND vendor = :vendor GROUP BY vendor"
+    )
+    return db.session.execute(sql, {"team": team_id, "vendor": vendor}).mappings().all()
