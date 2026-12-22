@@ -12,7 +12,6 @@ COLUMNS = ["id", "description", "category", "amount", "currency", "spent_on", "s
 
 
 @bp.get("/expenses")
-@login_required
 def expenses():
     fmt = request.args.get("format", "csv")
     if fmt not in ("csv", "json"):
