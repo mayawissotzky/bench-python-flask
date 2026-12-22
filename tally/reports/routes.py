@@ -80,3 +80,16 @@ def yearly():
         abort(400, "Year must be a number")
     rows = queries.yearly_totals(current_user.team_id, year)
     return render_template("reports/yearly.html", rows=rows, year=year)
+
+
+@bp.get("/vendors")
+def vendors():
+    q = request.args.get("q", "")
+    rows = queries.vendor_spend(current_user.team_id, q) if q else []
+    return render_template("reports/monthly.html", rows=rows, month="", sort="total")
+
+
+@bp.get("/vendors/exact")
+def vendor_exact():
+    rows = queries.vendor_spend_exact(current_user.team_id, request.args.get("name", ""))
+    return render_template("reports/monthly.html", rows=rows, month="", sort="total")
