@@ -34,3 +34,19 @@ def yearly_totals(team_id, year):
         "GROUP BY 1 ORDER BY 1"
     )
     return db.session.execute(sql, {"team": team_id}).mappings().all()
+
+
+def largest_expenses(team_id, category):
+    sql = text(
+        "SELECT id, category, amount, spent_on FROM expenses "
+        f"WHERE team_id = :team AND category = '{category}' ORDER BY amount DESC LIMIT 20"
+    )
+    return db.session.execute(sql, {"team": team_id}).mappings().all()
+
+
+def latest_expenses(team_id, category):
+    sql = text(
+        "SELECT id, category, amount, spent_on FROM expenses "
+        "WHERE team_id = :team AND category = :category ORDER BY spent_on DESC LIMIT 10"
+    )
+    return db.session.execute(sql, {"team": team_id, "category": category}).mappings().all()

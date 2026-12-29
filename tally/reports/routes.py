@@ -80,3 +80,15 @@ def yearly():
         abort(400, "Year must be a number")
     rows = queries.yearly_totals(current_user.team_id, year)
     return render_template("reports/yearly.html", rows=rows, year=year)
+
+
+@bp.get("/largest.json")
+def largest():
+    rows = queries.largest_expenses(current_user.team_id, request.args.get("category", ""))
+    return {"expenses": [{"id": r["id"], "amount": str(r["amount"])} for r in rows]}
+
+
+@bp.get("/latest.json")
+def latest():
+    rows = queries.latest_expenses(current_user.team_id, request.args.get("category", ""))
+    return {"expenses": [{"id": r["id"], "amount": str(r["amount"])} for r in rows]}
