@@ -47,6 +47,6 @@ def largest_expenses(team_id, category):
 def latest_expenses(team_id, category):
     sql = text(
         "SELECT id, category, amount, spent_on FROM expenses "
-        "WHERE team_id = :team AND category = :category ORDER BY spent_on DESC LIMIT 20"
+        "WHERE team_id = :team AND category = :category ORDER BY spent_on DESC LIMIT 10"
     )
     return db.session.execute(sql, {"team": team_id, "category": category}).mappings().all()
